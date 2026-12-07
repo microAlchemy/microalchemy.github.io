@@ -55,6 +55,13 @@ const degreeOptions = [
 ]
 
 const experienceOptions: Record<string, string[]> = {
+  'instrumentation-and-controls-engineer': [
+    'Instrumentation and sensor integration',
+    'PLCs or embedded control systems',
+    'Equipment commissioning and troubleshooting',
+    'Semiconductor fabrication or cleanroom work',
+    'Wafer metrology and process data analysis',
+  ],
   'founding-software-engineer-eda': [
     'Electronic Design Automation',
     'GUI tools',
@@ -236,7 +243,7 @@ const ApplicantFields = ({ role, setRole, jobOptions }: { role: string; setRole:
         <CheckboxGroup name="experienceAreas" options={roleExperience} />
       </fieldset>
 
-      {role !== 'founding-hardware-engineer' ? (
+      {role !== 'founding-hardware-engineer' && role !== 'instrumentation-and-controls-engineer' ? (
         <label className="intake-field">
           <span>Open-source EDA experience <b>*</b></span>
           <select name="edaExperience" required defaultValue="">
@@ -256,7 +263,7 @@ const ApplicantFields = ({ role, setRole, jobOptions }: { role: string; setRole:
       ) : null}
 
       <fieldset className="intake-fieldset intake-radio-fieldset">
-        <legend>Can you work on-site in the Waterloo/Toronto area? <b>*</b></legend>
+        <legend>Can you work on-site in the {role === 'instrumentation-and-controls-engineer' ? 'Kitchener' : 'Waterloo/Toronto'} area? <b>*</b></legend>
         <label className="intake-check">
           <input type="radio" name="onsiteAvailability" value="Yes — local or willing to relocate" required />
           <span>Yes — I am local or willing to relocate</span>

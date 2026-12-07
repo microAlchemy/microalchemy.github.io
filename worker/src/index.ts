@@ -47,6 +47,7 @@ const allowedResumeMimeTypes = new Set([
 ])
 
 const roleTitles: Record<string, string> = {
+  'instrumentation-and-controls-engineer': 'Instrumentation and Controls Engineer',
   'founding-software-engineer-eda': 'Founding Software Engineer - EDA Tool Design',
   'founding-semi-eng': 'Founding Engineer - Semiconductors',
   'founding-hardware-engineer': 'Founding Hardware Engineer',
@@ -247,7 +248,7 @@ const buildPayload = (form: FormData, audience: Audience): IntakePayload => {
     payload.experienceAreasText = experienceAreas.join(', ')
     payload.edaExperience = asString(form, 'edaExperience', 120)
     payload.labAccess = asString(form, 'labAccess', 1000)
-    if (role !== 'founding-hardware-engineer') {
+    if (role !== 'founding-hardware-engineer' && role !== 'instrumentation-and-controls-engineer') {
       payload.edaExperience = requireValue(payload.edaExperience as string, 'Open-source EDA experience')
     }
     payload.onsiteAvailability = requireValue(asString(form, 'onsiteAvailability', 120), 'On-site availability')

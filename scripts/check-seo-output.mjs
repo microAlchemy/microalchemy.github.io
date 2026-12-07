@@ -14,6 +14,7 @@ const indexableRoutes = [
   '/careers/founding-hardware-engineer/',
   '/careers/founding-semi-eng/',
   '/careers/founding-software-engineer-eda/',
+  '/careers/instrumentation-and-controls-engineer/',
 ]
 
 const noindexRoutes = ['/apply/', '/build-with-us/', '/invest-with-us/']

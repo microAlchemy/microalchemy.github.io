@@ -35,7 +35,7 @@ const jobs = defineCollection({
     addressRegion: z.string().min(1).optional(),
     addressCountry: z.string().length(2).optional(),
     employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'TEMPORARY', 'INTERN', 'VOLUNTEER', 'PER_DIEM', 'OTHER']),
-    workMode: z.enum(['Remote', 'Onsite']).optional(),
+    workMode: z.enum(['Remote', 'Onsite', 'Hybrid/in-Office']).optional(),
   }),
 })
 
