@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 import CircuitBoardAnimation from '../components/CircuitBoardAnimation'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { getSlug, organizationJsonLd, websiteJsonLd } from '../lib/site'
+import '../routes/cards.css'
 import '../App.css'
 
 const newsPosts = (await getCollection('blog'))
